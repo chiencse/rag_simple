@@ -1,0 +1,13 @@
+torch>=2.2
+transformers>=4.44
+datasets>=2.21
+accelerate>=0.33
+evaluate>=0.4
+faiss-cpu>=1.8
+scikit-learn>=1.5
+fastapi 
+uvicorn[standard]
+sentence-transformers
+tiktoken 
+sentencepiece
+protobuf

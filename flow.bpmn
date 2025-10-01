@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:rpa="http://example.com/schema/rpa" id="Defs_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_1" name="Drive Flow" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_1" name="Drive">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_create</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_upload</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="Manual" />
+    <bpmn:serviceTask id="t_create" name="drive.create_folder">
+      <bpmn:extensionElements>
+        <rpa:ActivityTemplateRef templateId="drive.create_folder" keyword="Create Drive Directory" argsJson="{&#34;Folder name&#34;:&#34;Invoices&#34;,&#34;Parent Folder Path&#34;:&#34;/Shared&#34;}" />
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="t_upload" name="drive.upload_file">
+      <bpmn:extensionElements>
+        <rpa:ActivityTemplateRef templateId="drive.upload_file" keyword="Upload Drive File" argsJson="{&#34;File name&#34;:&#34;aug.csv&#34;,&#34;Folder Path&#34;:&#34;/Shared/Invoices&#34;,&#34;Overwrite&#34;:true,&#34;Make Folder&#34;:false}" />
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="end" name="End" />
+    <bpmn:sequenceFlow id="Flow_START_t_create" sourceRef="StartEvent_1" targetRef="t_create" />
+    <bpmn:sequenceFlow id="Flow_t_create_t_upload" sourceRef="t_create" targetRef="t_upload" />
+    <bpmn:sequenceFlow id="Flow_t_upload_end" sourceRef="t_upload" targetRef="end" />
+  </bpmn:process>
+</bpmn:definitions>
